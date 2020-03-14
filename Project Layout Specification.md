@@ -63,7 +63,8 @@
 
 - As soon as any nontrivial changes have been made after the first release, the
   project must include a `CHANGELOG.md` or `CHANGELOG.rst` file [in this
-  format](CHANGELOG Format) listing them.
+  format](https://github.com/jwodder/pyrepo/wiki/CHANGELOG-Format) listing
+  them.
     - The section for the initial release should just read "Initial release".
 
 - The following files (when they exist) must be included in the project's
@@ -92,8 +93,9 @@
 - The `LICENSE` file must be included in sdists, and it should be included in
   wheels via `wheel`'s `license_file` or `license_files` setting.
 
-- The project must contain a `README.rst` file [in this format](README Format)
-  with the following contents, in order:
+- The project must contain a `README.rst` file [in this
+  format](https://github.com/jwodder/pyrepo/wiki/README-Format) with the
+  following contents, in order:
     - The following badges, when applicable:
         - repostatus badge — This should be "WIP" prior to the project's
           initial release and "Active" afterwards
