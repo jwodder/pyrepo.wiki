@@ -1,0 +1,39 @@
+- Python projects should always have the following fields set:
+    - `name`
+    - `version`
+        - Use [semantic versioning](http://semver.org)
+            - Breaking changes pre-v1 should only happen on `v0.X.0` releases
+    - `author`
+    - `author_email`
+    - `description`
+    - `license`
+    - `long_description` — Read from `README.rst`
+    - `long_description_content_type` — Set to `text/x-rst`
+    - `license_file` — Set to `LICENSE`
+    - `url` — Set to the URL of the GitHub repository
+    - `keywords`
+    - `classifiers`
+        - When at least one release has been made but the version number has
+          not yet reached v1, include the `Development Status :: 4 - Beta`
+          classifier.  Once the version reaches v1, replace this classifier
+          with `Development Status :: 5 - Production/Stable`.
+        - Include classifiers for all supported Python versions (up through the
+          most recently released) and implementations
+        - If the project is Python 3-only, include the `Programming Language ::
+          Python :: 3 :: Only` classifier
+        - Include a classifier for the license
+    - `project_urls`
+        - Include a "Source Code" entry pointing to the GitHub repository
+        - Include a "Bug Tracker" entry pointing to the GitHub repository's
+          issues page
+        - If the project has a Read the Docs site, include a "Documentation"
+          entry pointing to it
+        - Optionally include a "Say Thanks!" entry pointing to the author's
+          saythanks.io page
+    - `python_requires` — Should be either in the form `~=3.X` for Python
+      3-only projects or in the form `>=2.7, !=3.0.*, !=3.1.*, ..., !=3.X.*,
+      <4` for projects that support both Python 2 and Python 3
+
+- Development, testing, and documentation requirements should *not* be included
+  in the project's `install_requires` or `extras_require`, as they are not
+  relevant to consumers of the final built project.
