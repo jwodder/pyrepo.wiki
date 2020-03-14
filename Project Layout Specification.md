@@ -1,6 +1,3 @@
-Project Layout Specification
-============================
-
 - The project structure must be located at the top level/root of a Git
   repository.
 
