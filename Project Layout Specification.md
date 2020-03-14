@@ -80,10 +80,13 @@
     - `MANIFEST.in`
 
 - The following files must not be included in either sdists or wheels:
+    - anything not in version control in the first place
     - `.github/`
     - `.gitignore`
     - `.travis.yml`
     - `*.pyc` files
+    - `appveyor.yml`
+    - `TODO.md`
 
 - The project must have a `LICENSE` file containing the license for the code.
   This file must also contain a line of the form "`Copyright (c) YEARS AUTHOR`"
@@ -114,11 +117,16 @@
         - Changelog — links to the changelog file in the GitHub repository
     - an introduction to the project
     - an "Installation" section that shows the basic `pip` command to run to
-      install the project
+      install the project from PyPI (or from the GitHub repository, if not yet
+      on PyPI)
         - Any extras the project declares should be listed & described here as
           well
         - If the project's minimum supported Python version is greater than
           2.7, it should be listed here.
+        - List any required external non-Python libraries here
+        - The section should _not_ include instructions for installing directly
+          from source, because if you can't figure that out on your own, you
+          shouldn't be doing it.
     - an "Examples" section (optional)
     - any further sections
 
@@ -134,6 +142,10 @@ Test Files
 - Any test data is to be stored in `test/data/`.
 
 - Tests are to be run via tox, with all test configuration placed in `tox.ini`.
+
+- In `tox.ini`'s `[tox]` section, `envlist` should contain environments for all
+  supported Python versions, and `skip_missing_interpreters` should be set to
+  `True`.
 
 
 Sphinx Documentation Files
