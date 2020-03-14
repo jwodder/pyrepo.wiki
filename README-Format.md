@@ -4,7 +4,7 @@ order.  All top-level elements are separated by one or more blank lines.
 - Zero or more blank-line-separated `.. image::` directives defining *badges*
 
 - A paragraph of *header links* consisting of one or more hyperlinks in the
-  form <code>`LABEL <URL>`_</code>.  Each hyperlink is on a separate line, and
+  form <code>&#x60;LABEL &lt;URL&gt;&#x60;_</code>.  Each hyperlink is on a separate line, and
   each one after the first is preceded by a vertical bar (and optional
   whitespace) at the beginning of the line.
 
