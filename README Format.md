@@ -1,0 +1,18 @@
+A README is a reStructuredText file containing the following elements, in
+order.  All top-level elements are separated by one or more blank lines.
+
+- Zero or more blank-line-separated `.. image::` directives defining *badges*
+
+- A paragraph of *header links* consisting of one or more hyperlinks in the
+  form <code>`LABEL <URL>`_</code>.  Each hyperlink is on a separate line, and
+  each one after the first is preceded by a vertical bar (and optional
+  whitespace) at the beginning of the line.
+
+- An optional `.. contents::` directive with the `:backlinks: top` option
+  creating a table of contents
+
+- Zero or more paragraphs of introductory text, terminated by the first section header (see below)
+
+- Zero or more sections of one or more paragraphs each, each beginning with a
+  *section header*, a paragraph of two or more lines in which the second line
+  contains only equals signs and is the same length as the first
