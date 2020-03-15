@@ -1,0 +1,8 @@
+- The name of a project's GitHub repository should be the same as or similar to
+  the project name.
+
+- The project's keywords should be used as topics for the GitHub repository,
+  along with the `python` topic and (once released) `available-on-pypi`.
+
+- All released versions should be tagged and made into releases on GitHub, with
+  sdists and wheels available as release assets.

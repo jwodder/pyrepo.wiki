@@ -1,8 +1,16 @@
+<!-- TODO:
+* Describe .travis.yml?
+* Ban on requirements.txt files?
+-->
+
 - The project structure must be located at the top level/root of a Git
   repository.
 
 - The project must consist of exactly one (1) top-level Python module (either a
   single `.py` file or a directory tree/package).
+
+- A project that supports both Python 2 and Python 3 must distribute the
+  same code for both in a universal wheel.
 
 - The import name of the module must be the same as the project name *modulo*
   project name normalization.
@@ -45,6 +53,11 @@
 
 - The project must use setuptools to build, either directly through a
   `setup.py` or through the PEP 517 backend.
+
+- `setup.py` and `setup.cfg` may freely make use of features in the latest
+  version of `setuptools`, as those files will only be used by people
+  installing from sdist instead of wheel, and they should know what they're
+  doing.
 
 - Almost all metadata and project configuration values should be located in
   `setup.cfg`.  The only value that should be set directly through `setup.py`
@@ -141,7 +154,8 @@ Test Files
 
 - Any test data is to be stored in `test/data/`.
 
-- Tests are to be run via tox, with all test configuration placed in `tox.ini`.
+- Tests are to be run via tox, with all test configuration (including test
+  dependencies) placed in `tox.ini`.
 
 - In `tox.ini`'s `[tox]` section, `envlist` should contain environments for all
   supported Python versions, and `skip_missing_interpreters` should be set to

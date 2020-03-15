@@ -33,7 +33,16 @@
     - `python_requires` — Should be either in the form `~=3.X` for Python
       3-only projects or in the form `>=2.7, !=3.0.*, !=3.1.*, ..., !=3.X.*,
       <4` for projects that support both Python 2 and Python 3
+        - Note that all projects must support at least Python 3, including
+          support for the most recently-released version.
 
 - Development, testing, and documentation requirements should *not* be included
   in the project's `install_requires` or `extras_require`, as they are not
   relevant to consumers of the final built project.
+
+- `install_requires` should be stored directly in `setup.cfg` and not read from
+  a `requirements.txt` file.
+
+- Do not use `setup_requires`; use `pyproject.toml` instead.
+
+- Do not use `tests_require`; testing dependencies belong in `tox.ini`.
