@@ -46,3 +46,7 @@
 - Do not use `setup_requires`; use `pyproject.toml` instead.
 
 - Do not use `tests_require`; testing dependencies belong in `tox.ini`.
+
+- Do not use `scripts`; use `console_scripts` entry points instead.
+
+- Do not use `data_files`.
