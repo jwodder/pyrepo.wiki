@@ -105,6 +105,11 @@
   This file must also contain a line of the form "`Copyright (c) YEARS AUTHOR`"
   in which `YEARS` is a comma-, hyphen-, and/or space-delimited set of years in
   which the project was worked on.
+    - The set of years should include all years in which a commit was made to
+      the repository.
+    - When code has been contributed to a project by a number of authors who
+      are not the primary developer(s), the `AUTHOR` portion of the copyright
+      line should end with "and contributors".
 
 - The `LICENSE` file must be included in sdists, and it should be included in
   wheels via `wheel`'s `license_file` or `license_files` setting.
@@ -179,6 +184,8 @@ Sphinx Documentation Files
 - `docs/conf.py` should contain a `copyright` variable to which is assigned a
   string of the form "`YEARS AUTHOR`" in which `YEARS` is a comma-, hyphen-,
   and/or space-delimited set of years in which the project was worked on.
+    - `YEARS` and `AUTHOR` must follow the same rules as in the copyright line
+      of the `LICENSE` file; see above.
 
 - The contents of the main page of the Sphinx documentation should be as
   follows:

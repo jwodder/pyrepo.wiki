@@ -9,7 +9,7 @@
     - `license`
     - `long_description` — Read from `README.rst`
     - `long_description_content_type` — Set to `text/x-rst`
-    - `license_file` — Set to `LICENSE`
+    - `license_files` — Set to `LICENSE`
     - `url` — Set to the URL of the GitHub repository
     - `keywords`
     - `classifiers`
