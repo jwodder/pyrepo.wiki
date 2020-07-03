@@ -11,7 +11,8 @@
     - `long_description_content_type` — Set to `text/x-rst`
     - `license_files` — Set to `LICENSE`
     - `url` — Set to the URL of the GitHub repository
-    - `keywords`
+    - `keywords` — These should be written out one per line in `setup.cfg` so
+      that they end up being comma-separated in the final `METADATA` file
     - `classifiers`
         - When at least one release has been made but the version number has
           not yet reached v1, include the `Development Status :: 4 - Beta`
