@@ -33,7 +33,7 @@
     - A docstring in which:
         - The first paragraph equals the package's short description/summary
         - The last paragraph instructs the reader to consult the project's
-          GitHub repository (if it exists) Read the Docs site for more
+          GitHub repository and (if it exists) Read the Docs site for more
           information
         - The intervening paragraphs equal the introduction from the README
           (possibly with some formatting changes)
@@ -47,7 +47,7 @@
         - `__license__` — Must be equal to the project's `license` field
         - `__url__` — Must be equal to the project's `url` field
 
-    - If the module is package serving as a library with a public API (as
+    - If the module is a package serving as a library with a public API (as
       opposed to a command-line program), the public objects should be imported
       from their submodules here and then be listed in `__all__`.
 
@@ -69,7 +69,7 @@
       `__version__` in the initfile using an `attr:` directive.
     - When the version is set through `setup.py`, it should be read from
       `__version__` in the initfile using either regular expressions or
-      `read_version`.
+      [`read_version`](https://github.com/jwodder/read_version).
 
 - In the event that `setup.py` does nothing but import & call `setup()`, the
   file may be omitted if a `pyproject.toml` file is present instead.
@@ -77,7 +77,7 @@
 - As soon as any nontrivial changes have been made after the first release, the
   project must include a `CHANGELOG.md` or `CHANGELOG.rst` file [in this
   format](https://github.com/jwodder/pyrepo/wiki/CHANGELOG-Format) listing
-  them.
+  said changes.
     - The section for the initial release should just read "Initial release".
 
 - The following files (when they exist) must be included in the project's
@@ -102,7 +102,7 @@
     - `TODO.md`
 
 - The project must have a `LICENSE` file containing the license for the code.
-  This file must also contain a line of the form "`Copyright (c) YEARS AUTHOR`"
+  This file must contain a line of the form "`Copyright (c) YEARS AUTHOR`"
   in which `YEARS` is a comma-, hyphen-, and/or space-delimited set of years in
   which the project was worked on.
     - The set of years should include all years in which a commit was made to
@@ -200,10 +200,10 @@ Sphinx Documentation Files
       formatting changes
     - Links to indices and tables
 
-- When `CHANGELOG.*` exists, Sphinx documentation should include a
+- When `CHANGELOG.*` exists, the Sphinx documentation should include a
   `changelog.rst` file with the same contents (*modulo* formatting changes)
   preceded by a `.. currentmodule::` directive and a `Changelog\n=========`
   header.
 
 - Building Sphinx documentation should involve first installing the project in
-  the build environment so that Sphinx can access the module
+  the build environment so that Sphinx can access the module.
