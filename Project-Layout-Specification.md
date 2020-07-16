@@ -202,8 +202,8 @@ Sphinx Documentation Files
 
 - When `CHANGELOG.*` exists, the Sphinx documentation should include a
   `changelog.rst` file with the same contents (*modulo* formatting changes)
-  preceded by a `.. currentmodule::` directive and a `Changelog\n=========`
-  header.
+  preceded by a `.. currentmodule::` directive (if necessary) and a
+  `Changelog\n=========` header.
 
 - Building Sphinx documentation should involve first installing the project in
   the build environment so that Sphinx can access the module.
