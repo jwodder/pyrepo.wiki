@@ -79,6 +79,7 @@
   format](https://github.com/jwodder/pyrepo/wiki/CHANGELOG-Format) listing
   said changes.
     - The section for the initial release should just read "Initial release".
+    - The changlog must not exist until after the first release.
 
 - The following files (when they exist) must be included in the project's
   source distributions but not in its wheels:
@@ -94,11 +95,11 @@
 
 - The following files must not be included in either sdists or wheels:
     - anything not in version control in the first place
+    - continuous integration configuration files (`.travis.yml`,
+      `appveyor.yml`, etc.)
     - `.github/`
     - `.gitignore`
-    - `.travis.yml`
     - `*.pyc` files
-    - `appveyor.yml`
     - `TODO.md`
 
 - The project must have a `LICENSE` file containing the license for the code.

@@ -1,6 +1,8 @@
 - Python projects should always have the following fields set:
     - `name`
     - `version`
+        - This is to be read from the `__version__` variable in the project's
+          initfile.
         - Use [semantic versioning](http://semver.org)
             - Breaking changes pre-v1 should only happen on `v0.X.0` releases
     - `author`
