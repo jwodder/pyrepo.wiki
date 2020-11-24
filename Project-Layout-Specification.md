@@ -1,5 +1,5 @@
 <!-- TODO:
-* Describe .travis.yml?
+* Describe .github/workflows/test.yml?
 * Ban on requirements.txt files?
 -->
 
@@ -124,7 +124,7 @@
     - The following badges, when applicable:
         - repostatus badge — This should be "WIP" prior to the project's
           initial release and "Active" afterwards
-        - A Travis build status (on master) badge
+        - A CI build status (on master) badge
         - A Codecov coverage status badge
         - A shields.io badge listing supported Python versions (only once a
           PyPI release has been made)
