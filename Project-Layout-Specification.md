@@ -3,6 +3,8 @@
 * Ban on requirements.txt files?
 -->
 
+- All text files must be encoded in UTF-8 and use Unix-style line endings.
+
 - The project structure must be located at the top level/root of a Git
   repository.
 
@@ -101,6 +103,7 @@
     - `.gitignore`
     - `*.pyc` files
     - `TODO.md`
+    - `.readthedocs.yml`
 
 - The project must have a `LICENSE` file containing the license for the code.
   This file must contain a line of the form "`Copyright (c) YEARS AUTHOR`"
