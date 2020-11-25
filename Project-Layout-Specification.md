@@ -17,9 +17,8 @@
 - The import name of the module must be the same as the project name *modulo*
   project name normalization.
 
-- The project may or may not use a `src/` layout, in which the module (and only
-  the module) is located inside a directory named "`src`".  Otherwise, the
-  module must be located at the project root.
+- The project must use a `src/` layout, in which the module (and only the
+  module) is located inside a directory named "`src`".
 
 - If the module is a package, it and all recursive subpackages must contain
   `__init__.py` files.
@@ -53,28 +52,26 @@
       opposed to a command-line program), the public objects should be imported
       from their submodules here and then be listed in `__all__`.
 
-- The project must use setuptools to build, either directly through a
-  `setup.py` or through the PEP 517 backend.
+- The project must have a `pyproject.toml` file containing a `[build-system]`
+  section.
 
-- `setup.py` and `setup.cfg` may freely make use of features in the latest
-  version of `setuptools`, as those files will only be used by people
-  installing from sdist instead of wheel, and they should know what they're
-  doing.
+- The project must use setuptools to build.
+
+- `pyproject.toml`, `setup.py` and `setup.cfg` may freely make use of the
+  latest features available to all version of Python that the project supports,
+  as those files will only be used by people installing from sdist instead of
+  wheel, and they should know what they're doing.
 
 - Almost all metadata and project configuration values should be located in
   `setup.cfg`.  The only value that should be set directly through `setup.py`
   is the project version, and then only when setting it in `setup.cfg` using an
-  `attr:` directive is not an option (i.e., due to the project having run-time
-  dependencies that prevent its initfile from being imported in a fresh
-  environment).
+  `attr:` directive is not an option (e.g., because the version is read from
+  source control).
     - When the version is set through `setup.cfg`, it should be read from
       `__version__` in the initfile using an `attr:` directive.
-    - When the version is set through `setup.py`, it should be read from
-      `__version__` in the initfile using either regular expressions or
-      [`read_version`](https://github.com/jwodder/read_version).
 
 - In the event that `setup.py` does nothing but import & call `setup()`, the
-  file may be omitted if a `pyproject.toml` file is present instead.
+  file may be omitted.
 
 - As soon as any nontrivial changes have been made after the first release, the
   project must include a `CHANGELOG.md` or `CHANGELOG.rst` file [in this
@@ -211,3 +208,6 @@ Sphinx Documentation Files
 
 - Building Sphinx documentation should involve first installing the project in
   the build environment so that Sphinx can access the module.
+
+- When the documentation is hosted on Read the Docs, the project must include a
+  `.readthedocs.yml` file.
