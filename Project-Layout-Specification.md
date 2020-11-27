@@ -126,8 +126,6 @@
         - A shields.io badge listing supported Python versions (only once a
           PyPI release has been made)
         - A shields.io badge showing the project license
-        - (optional) A shields.io badge linking to the project owner's
-          saythanks.io page
     - The following header links, when applicable:
         - GitHub — links to the project's GitHub repository
         - PyPI — links to the project's PyPI page

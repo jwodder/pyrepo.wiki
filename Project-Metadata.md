@@ -31,8 +31,6 @@
           issues page
         - If the project has a Read the Docs site, include a "Documentation"
           entry pointing to it
-        - Optionally include a "Say Thanks!" entry pointing to the author's
-          saythanks.io page
     - `python_requires` — Should be either in the form `~=3.X` for Python
       3-only projects or in the form `>=2.7, !=3.0.*, !=3.1.*, ..., !=3.X.*,
       <4` for projects that support both Python 2 and Python 3
