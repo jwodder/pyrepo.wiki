@@ -62,13 +62,9 @@
   as those files will only be used by people installing from sdist instead of
   wheel, and they should know what they're doing.
 
-- Almost all metadata and project configuration values should be located in
-  `setup.cfg`.  The only value that should be set directly through `setup.py`
-  is the project version, and then only when setting it in `setup.cfg` using an
-  `attr:` directive is not an option (e.g., because the version is read from
-  source control).
-    - When the version is set through `setup.cfg`, it should be read from
-      `__version__` in the initfile using an `attr:` directive.
+- All metadata and project configuration values should be located in
+  `setup.cfg`.  This includes the project version, which should be read from
+  `__version__` in the initfile using an `attr:` directive.
 
 - In the event that `setup.py` does nothing but import & call `setup()`, the
   file may be omitted.

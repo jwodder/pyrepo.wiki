@@ -1,2 +1,2 @@
 These pages specify the project layouts, metadata, and file formats created and
-accepted by `pyrepo`.
+accepted by `jwodder-pyrepo`.
