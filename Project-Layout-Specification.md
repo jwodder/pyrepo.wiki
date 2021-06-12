@@ -97,6 +97,7 @@
     - `*.pyc` files
     - `TODO.md`
     - `.readthedocs.yml`
+    - `.pre-commit-config.yaml`
 
 - The project must have a `LICENSE` file containing the license for the code.
   This file must contain a line of the form "`Copyright (c) YEARS AUTHOR`"
@@ -143,6 +144,10 @@
     - an "Examples" section (optional)
     - any further sections
 
+- The project must have `.pre-commit-config.yaml` file enabling basic
+  pre-commit hooks, including hooks for black and the same set of linters as
+  used in `tox.ini`
+
 
 Test Files
 ----------
@@ -160,6 +165,9 @@ Test Files
 - In `tox.ini`'s `[tox]` section, `envlist` should contain environments for all
   supported Python versions, and `skip_missing_interpreters` should be set to
   `True`.
+
+- `tox.ini` should declare separate testenvs for linting and (when applicable)
+  type-checking.
 
 
 Sphinx Documentation Files
