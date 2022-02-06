@@ -42,6 +42,11 @@
     - Assignments of literal strings to the following variables:
         - `__version__` — This is the primary source for the project's version
           number
+            - Alternatively, the project may use
+              [`versioningit`](https://github.com/jwodder/versioningit), in
+              which case `__version__` should be set to
+              `importlib.metadata.version(PROJECT_NAME)`, with provisions for
+              supporting pre-3.8 Pythons if necessary.
         - `__author__` — Must be equal to the project's `author` field
         - `__author_email__` — Must be equal to the project's `author_email`
           field
@@ -58,13 +63,14 @@
 - The project must use setuptools to build.
 
 - `pyproject.toml`, `setup.py` and `setup.cfg` may freely make use of the
-  latest features available to all version of Python that the project supports,
-  as those files will only be used by people installing from sdist instead of
-  wheel, and they should know what they're doing.
+  latest features available to all versions of Python that the project
+  supports, as those files will only be used by people installing from sdist
+  instead of wheel, and they should know what they're doing.
 
 - All metadata and project configuration values should be located in
-  `setup.cfg`.  This includes the project version, which should be read from
-  `__version__` in the initfile using an `attr:` directive.
+  `setup.cfg`.  When not using `versioningit`, this includes the project
+  version, which should be read from `__version__` in the initfile using an
+  `attr:` directive.
 
 - In the event that `setup.py` does nothing but import & call `setup()`, the
   file may be omitted.
@@ -145,8 +151,8 @@
     - any further sections
 
 - The project must have `.pre-commit-config.yaml` file enabling basic
-  pre-commit hooks, including hooks for black and the same set of linters as
-  used in `tox.ini`
+  pre-commit hooks, including hooks for black, isort, and the same set of
+  linters as used in `tox.ini`
 
 
 Test Files
