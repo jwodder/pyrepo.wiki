@@ -5,8 +5,9 @@ version/release.
 - Each section begins with a section title folllowed by a line of three or more
   hyphens.  The section title must be in one of the following formats:
 
-    - `VERSION (DATE)` (where `DATE` is in `YYYY-MM-DD` format)
-    - `VERSION (in development)`
+    - `vVERSION (DATE)` (where `DATE` is in `YYYY-MM-DD` format)
+    - `vDATEVERSION` (where `DATEVERSION` is in `YYYY.M.D` format)
+    - `vVERSION (in development)`
     - `In Development`
 
 - The remainder of each section after the starting lines is freeform.
