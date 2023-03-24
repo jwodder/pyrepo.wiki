@@ -11,9 +11,6 @@
 - The project must consist of exactly one (1) top-level Python module (either a
   single `.py` file or a directory tree/package).
 
-- A project that supports both Python 2 and Python 3 must distribute the
-  same code for both in a universal wheel.
-
 - The import name of the module must be the same as the project name *modulo*
   project name normalization.
 
@@ -62,7 +59,7 @@
 
 - The project must use setuptools to build.
 
-- `pyproject.toml`, `setup.py` and `setup.cfg` may freely make use of the
+- `pyproject.toml` and `setup.cfg` may freely make use of the
   latest features available to all versions of Python that the project
   supports, as those files will only be used by people installing from sdist
   instead of wheel, and they should know what they're doing.
@@ -72,15 +69,14 @@
   version, which should be read from `__version__` in the initfile using an
   `attr:` directive.
 
-- In the event that `setup.py` does nothing but import & call `setup()`, the
-  file may be omitted.
+- There should be no need for a `setup.py` file.
 
 - As soon as any nontrivial changes have been made after the first release, the
   project must include a `CHANGELOG.md` or `CHANGELOG.rst` file [in this
   format](https://github.com/jwodder/pyrepo/wiki/CHANGELOG-Format) listing
   said changes.
-    - The section for the initial release should just read "Initial release".
-    - The changlog must not exist until after the first release.
+    - The section body for the initial release should just read "Initial release".
+    - The changelog must not exist until after the first release.
 
 - The following files (when they exist) must be included in the project's
   source distributions but not in its wheels:
@@ -102,7 +98,7 @@
     - `.gitignore`
     - `*.pyc` files
     - `TODO.md`
-    - `.readthedocs.yml`
+    - `.readthedocs.yaml`
     - `.pre-commit-config.yaml`
 
 - The project must have a `LICENSE` file containing the license for the code.
@@ -124,8 +120,8 @@
     - The following badges, when applicable:
         - repostatus badge — This should be "WIP" prior to the project's
           initial release and "Active" afterwards
-        - A CI build status (on master) badge
-        - A Codecov coverage status badge
+        - A CI build status (on the default branch) badge
+        - A Codecov.io coverage status badge
         - A shields.io badge listing supported Python versions (only once a
           PyPI release has been made)
         - A shields.io badge showing the project license
@@ -141,8 +137,7 @@
       on PyPI)
         - Any extras the project declares should be listed & described here as
           well
-        - If the project's minimum supported Python version is greater than
-          2.7, it should be listed here.
+        - The project's minimum supported Python version should be listed here as well
         - List any required external non-Python libraries here
         - The section should _not_ include instructions for installing directly
           from source, because if you can't figure that out on your own, you
@@ -150,7 +145,7 @@
     - an "Examples" section (optional)
     - any further sections
 
-- The project must have `.pre-commit-config.yaml` file enabling basic
+- The project must have a `.pre-commit-config.yaml` file enabling basic
   pre-commit hooks, including hooks for black, isort, and the same set of
   linters as used in `tox.ini`
 
@@ -165,7 +160,7 @@ Test Files
 
 - Any test data is to be stored in `test/data/`.
 
-- Tests are to be run via tox, with all test configuration (including test
+- Tests are to be run under pytest via tox, with all test configuration (including test
   dependencies) placed in `tox.ini`.
 
 - In `tox.ini`'s `[tox]` section, `envlist` should contain environments for all
@@ -218,4 +213,4 @@ Sphinx Documentation Files
   the build environment so that Sphinx can access the module.
 
 - When the documentation is hosted on Read the Docs, the project must include a
-  `.readthedocs.yml` file.
+  `.readthedocs.yaml` file.
