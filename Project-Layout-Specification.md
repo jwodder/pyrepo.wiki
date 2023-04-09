@@ -59,10 +59,10 @@
 
 - The project must use setuptools to build.
 
-- `pyproject.toml` and `setup.cfg` may freely make use of the
-  latest features available to all versions of Python that the project
-  supports, as those files will only be used by people installing from sdist
-  instead of wheel, and they should know what they're doing.
+- `pyproject.toml` and `setup.cfg` may freely make use of the latest features
+  available to all versions of Python that the project supports, as those files
+  will only be used by people installing from sdist instead of wheel, and they
+  should know what they're doing.
 
 - All metadata and project configuration values should be located in
   `setup.cfg`.  When not using `versioningit`, this includes the project
@@ -73,9 +73,10 @@
 
 - As soon as any nontrivial changes have been made after the first release, the
   project must include a `CHANGELOG.md` or `CHANGELOG.rst` file [in this
-  format](https://github.com/jwodder/pyrepo/wiki/CHANGELOG-Format) listing
-  said changes.
-    - The section body for the initial release should just read "Initial release".
+  format](https://github.com/jwodder/pyrepo/wiki/CHANGELOG-Format) listing said
+  changes.
+    - The section body for the initial release should just read "Initial
+      release".
     - The changelog must not exist until after the first release.
 
 - The following files (when they exist) must be included in the project's
@@ -137,7 +138,8 @@
       on PyPI)
         - Any extras the project declares should be listed & described here as
           well
-        - The project's minimum supported Python version should be listed here as well
+        - The project's minimum supported Python version should be listed here
+          as well
         - List any required external non-Python libraries here
         - The section should _not_ include instructions for installing directly
           from source, because if you can't figure that out on your own, you
@@ -160,8 +162,8 @@ Test Files
 
 - Any test data is to be stored in `test/data/`.
 
-- Tests are to be run under pytest via tox, with all test configuration (including test
-  dependencies) placed in `tox.ini`.
+- Tests are to be run under pytest via tox, with all test configuration
+  (including test dependencies) placed in `tox.ini`.
 
 - In `tox.ini`'s `[tox]` section, `envlist` should contain environments for all
   supported Python versions, and `skip_missing_interpreters` should be set to

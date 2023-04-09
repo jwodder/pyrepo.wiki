@@ -23,7 +23,8 @@
         - If the project is Python 3-only, include the `Programming Language ::
           Python :: 3 :: Only` classifier
         - Include a classifier for the license
-        - If the project provides type annotations (i.e., has a `py.typed` file), include the `Typing :: Typed` classifier
+        - If the project provides type annotations (i.e., has a `py.typed`
+          file), include the `Typing :: Typed` classifier
     - `project_urls`
         - Include a "Source Code" entry pointing to the GitHub repository
         - Include a "Bug Tracker" entry pointing to the GitHub repository's
