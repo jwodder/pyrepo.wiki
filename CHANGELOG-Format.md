@@ -2,7 +2,7 @@ A changelog is a Markdown or reStructuredText file containing an optional intro
 and one or more sections, each one corresponding to a different
 version/release.
 
-- Each section begins with a section title folllowed by a line of three or more
+- Each section begins with a section title followed by a line of three or more
   hyphens.  The section title must be in one of the following formats:
 
     - `vVERSION (DATE)` (where `DATE` is in `YYYY-MM-DD` format)
