@@ -14,13 +14,15 @@
 - The import name of the module must be the same as the project name *modulo*
   project name normalization.
 
-- The project must use a `src/` layout, in which the module (and only the
-  module) is located inside a directory named "`src`".
+- If the module is a single-file module, it must be located at the root of the
+  project.
 
-- If the module is a package, it and all recursive subpackages must contain
+- If the module is a package, then the project must use a `src/` layout, in
+  which the module (and only the module) is located inside a directory named
+  "`src`".  In addition, the package and all recursive subpackages must contain
   `__init__.py` files.
 
-- Directories of package data should not contain `__init__.py` files.
+    - Directories of package data should not contain `__init__.py` files.
 
 - **Definition**: The project's *initfile* is the `__init__.py` file in the
   top-level package if the module is a package, or the module file itself if
@@ -57,19 +59,13 @@
 - The project must have a `pyproject.toml` file containing a `[build-system]`
   section.
 
-- The project must use setuptools to build.
-
-- `pyproject.toml` and `setup.cfg` may freely make use of the latest features
-  available to all versions of Python that the project supports, as those files
-  will only be used by people installing from sdist instead of wheel, and they
-  should know what they're doing.
+- The project must use Hatch to build.
 
 - All metadata and project configuration values should be located in
-  `setup.cfg`.  When not using `versioningit`, this includes the project
-  version, which should be read from `__version__` in the initfile using an
-  `attr:` directive.
+  `pyproject.toml`.
 
-- There should be no need for a `setup.py` file.
+- When not using `versioningit`, Hatch should be configured to extract the
+  project's version from the `__version__` variable in the initfile.
 
 - As soon as any nontrivial changes have been made after the first release, the
   project must include a `CHANGELOG.md` or `CHANGELOG.rst` file [in this
@@ -87,9 +83,6 @@
     - Sphinx documentation files (`docs/`)
     - `pyproject.toml`
     - `README.rst`
-    - `setup.cfg`
-    - `setup.py`
-    - `MANIFEST.in`
 
 - The following files must not be included in either sdists or wheels:
     - anything not in version control in the first place
@@ -112,8 +105,8 @@
       are not the primary developer(s), the `AUTHOR` portion of the copyright
       line should end with "and contributors".
 
-- The `LICENSE` file must be included in sdists, and it should be included in
-  wheels via `wheel`'s `license_file` or `license_files` setting.
+- The `LICENSE` file must be included in both sdists and wheels; in the latter
+  case, it should be placed inside the `*.dist-info` directory.
 
 - The project must contain a `README.rst` file [in this
   format](https://github.com/jwodder/pyrepo/wiki/README-Format) with the
@@ -121,7 +114,7 @@
     - The following badges, when applicable:
         - repostatus badge — This should be "WIP" prior to the project's
           initial release and "Active" afterwards
-        - A CI build status (on the default branch) badge
+        - A CI build status badge for the default branch
         - A Codecov.io coverage status badge
         - A shields.io badge listing supported Python versions (only once a
           PyPI release has been made)
@@ -171,6 +164,35 @@ Test Files
 
 - `tox.ini` should declare separate testenvs for linting and (when applicable)
   type-checking.
+
+- Test dependencies (including linting & typing dependencies) should not have
+  upper version bounds.
+
+    - **Rationale**: When a new major version (or a new minor version, if still
+      < 1.0) of a test dependency is released, adopting it will either break
+      the testing setup or not.
+
+        - If adopting the new version breaks the testing setup and we use upper
+          version bounds, then the only inconvenience is to the developer who
+          has to update both the testing setup and the version bound.
+
+        - If adopting the new version breaks the testing setup and we *don't*
+          use upper version bounds, then the only inconvenience is to (a) those
+          who run the tests, which we can expect to be only the developers, and
+          (b) the developer who has to update the testing setup.
+
+        - If adopting the new version does not break the testing setup and we
+          use upper version bounds, then the only inconvenience is to the
+          developer who has to update the version bound.
+
+        - If adopting the new version does not break the testing setup and we
+          *don't* use upper version bounds, then no one is inconvenienced, and
+          nothing needs to be done.
+
+        Hence, because breaking changes in testing dependencies inconvenience
+        only the developers and not the end-users, we are free to let the
+        testing setup break immediately on new version releases, as doing so
+        reduces the amount of upkeep by developers in the long run.
 
 
 Sphinx Documentation Files
