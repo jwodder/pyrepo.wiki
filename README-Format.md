@@ -1,7 +1,11 @@
 A README is a reStructuredText file containing the following elements, in
 order.  All top-level elements are separated by one or more blank lines.
 
-- Zero or more blank-line-separated `.. image::` directives defining *badges*
+- If the README contains any badges (see below), the first paragraph shall be
+  the space-separated reStructuredText substitution references for the badges.
+
+- Zero or more paragraphs, each one defining a README *badge* as an inline
+  image (i.e., as an `image::` directive in a substitution definition)
 
 - A paragraph of *header links* consisting of one or more hyperlinks in the
   form <code>&#x60;LABEL &lt;URL&gt;&#x60;_</code>.  Each hyperlink is on a
